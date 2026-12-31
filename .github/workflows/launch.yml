@@ -21,7 +21,8 @@ permissions:
 
 jobs:
   launch:
-    runs-on: ubuntu-latest
+    # 修复：ubuntu-latest 已升级到 24.04，会导致 PHP/composer 报错，必须固定 22.04
+    runs-on: ubuntu-22.04
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -56,13 +57,13 @@ jobs:
 
       - name: Run launch retry
         env:
-          # ---- 固定配置（可按需修改）----
-          OCI_REGION: ap-mumbai-1
+          # ---- 固定配置（已按你的账号改好）----
+          OCI_REGION: ap-osaka-1
           OCI_SHAPE: VM.Standard.E2.1.Micro
           OCI_OCPUS: "1"
           OCI_MEMORY_IN_GBS: "1"
           OCI_MAX_INSTANCES: "2"
-          OCI_SUBNET_ID: ocid1.subnet.oc1.ap-mumbai-1.aaaaaaaapbgqohn47qd4omkrgmaew24kvjjlvggpmjtsmwedlgamms4x4lkq
+          OCI_SUBNET_ID: ocid1.subnet.oc1.ap-osaka-1.aaaaaaaa5zd7bdfxasygpyjqqgkt3th4i26qq3qecsthl3lg4hmfc52p7wra
           TOO_MANY_REQUESTS_TIME_WAIT: "600"
           # ---- 以下来自仓库 Secrets ----
           OCI_USER_ID: ${{ secrets.OCI_USER_ID }}
