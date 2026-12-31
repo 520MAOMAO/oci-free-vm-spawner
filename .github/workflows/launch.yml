@@ -8,8 +8,8 @@ on:
     branches:
       - main
   schedule:
-    # 每 4 分钟触发一次，错开整点（1,5,9,...,57 分）
-    - cron: '1-59/4 * * * *'
+    # 每 5 分钟触发一次（GitHub 定时任务最短间隔是 5 分钟），错开整点
+    - cron: '1-59/5 * * * *'
   workflow_dispatch:
 
 concurrency:
